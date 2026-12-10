@@ -1,0 +1,22 @@
+import mongoose from "mongoose";
+
+const orderSchema = new mongoose.Schema({
+  user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+  product: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Product",
+    required: true,
+  },
+  quantity: { type: Number, required: true },
+  totalPrice: { type: Number, required: true },
+  orderDate: { type: Date, default: Date.now },
+  paymentStatus: {
+    type: String,
+    enum: ["unpaid", "pending", "paid", "failed"],
+    default: "unpaid",
+  },
+  mpesaReceiptNumber: { type: String, default: null },
+});
+
+const OrderModel = mongoose.model("Order", orderSchema);
+export default OrderModel;
